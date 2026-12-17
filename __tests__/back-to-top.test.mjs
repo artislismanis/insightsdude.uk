@@ -28,6 +28,29 @@ function walkHtml(dir) {
 	return out;
 }
 
+function walkMarkdown(dir) {
+	const out = [];
+	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+		const full = path.join(dir, entry.name);
+		if (entry.isDirectory()) out.push(...walkMarkdown(full));
+		else if (entry.isFile() && entry.name.endsWith('.md')) out.push(full);
+	}
+	return out;
+}
+
+// Text with tags and punctuation removed, so markdown source and rendered HTML compare.
+const normalize = (s) =>
+	s
+		.replace(/<[^>]*>/g, ' ')
+		.replace(/[^a-z0-9]+/gi, '')
+		.toLowerCase();
+
+// Last paragraph of a markdown file's body (front matter removed), normalized.
+const lastParagraph = (md) => {
+	const body = md.replace(/^---[\s\S]*?\n---/, '').trim();
+	return normalize(body.split(/\n\s*\n/).pop());
+};
+
 const read = (p) => fs.readFileSync(p, 'utf8');
 const links = (html) => [...html.matchAll(LINK)];
 
@@ -43,7 +66,7 @@ describe('back to top link', () => {
 		expect(posts.length).toBeGreaterThan(0);
 	});
 
-	it('every post has exactly one link, to #, inside <main> after the body', () => {
+	it('every post has exactly one link, to #, inside <main>', () => {
 		for (const p of posts) {
 			const html = read(p);
 			const found = links(html);
@@ -53,6 +76,21 @@ describe('back to top link', () => {
 			const mainEnd = html.search(/<\/main>/i);
 			expect(found[0].index, p).toBeGreaterThan(main);
 			expect(found[0].index, p).toBeLessThan(mainEnd);
+		}
+	});
+
+	it('the link comes after the last paragraph of the post body', () => {
+		const sources = walkMarkdown(
+			path.resolve(__dirname, '..', 'content', 'posts'),
+		)
+			.map((f) => lastParagraph(read(f)))
+			.filter(Boolean);
+		for (const p of posts) {
+			const html = read(p);
+			const before = normalize(html.slice(0, links(html)[0].index));
+			const match = sources.find((s) => normalize(html).includes(s));
+			expect(match, `no post source found for ${p}`).toBeDefined();
+			expect(before, p).toContain(match);
 		}
 	});
 
