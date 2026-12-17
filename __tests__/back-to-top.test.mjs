@@ -83,9 +83,11 @@ describe('back to top link', () => {
 				.slice(link.index + link[0].length, html.search(/<\/main>/i))
 				.replace(/<ul class="?links-nextprev"?[\s\S]*?<\/ul>/i, '')
 				.replace(/<section class="?comments"?[\s\S]*?<\/section>/i, '')
-				.replace(/<[^>]*>/g, '')
 				.trim();
-			expect(after, `content after the link in ${p}`).toBe('');
+			// Only markup may remain: no text outside tags.
+			expect(after, `content after the link in ${p}`).toMatch(
+				/^(?:<[^<>]*>\s*)*$/,
+			);
 		}
 	});
 
