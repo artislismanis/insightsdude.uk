@@ -76,6 +76,19 @@ describe('back to top link', () => {
 		}
 	});
 
+	it('nothing but previous/next links and closing tags follows the link', () => {
+		for (const p of posts) {
+			const html = read(p);
+			const link = links(html)[0];
+			const after = html
+				.slice(link.index + link[0].length, html.search(/<\/main>/i))
+				.replace(/<ul class="?links-nextprev"?[\s\S]*?<\/ul>/i, '')
+				.replace(/<[^>]*>/g, '')
+				.trim();
+			expect(after, `content after the link in ${p}`).toBe('');
+		}
+	});
+
 	it('only post pages have the link', () => {
 		const withLink = all.filter((p) => links(read(p)).length > 0);
 		expect(withLink.sort()).toEqual([...posts].sort());
