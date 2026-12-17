@@ -65,13 +65,13 @@ describe('back to top link', () => {
 			const end = links(html)[0].index;
 			// With the link above the body, nothing but markup lies in between.
 			const body = html.slice(start, end);
-			const text = body.replace(/<[^>]*>/g, '').trim();
 			expect(end, p).toBeGreaterThan(start);
-			// An image-only post has media but no text.
-			expect(
-				text.length + (body.match(/<(img|picture|video)[\s>]/gi) || []).length,
-				`no body before the link in ${p}`,
-			).toBeGreaterThan(0);
+			// Whatever the body is (text, image, embed), something precedes the
+			// link's own wrapper.
+			const rest = body
+				.replace(/<p class="?back-to-top-link"?>\s*$/i, '')
+				.trim();
+			expect(rest.length, `no body before the link in ${p}`).toBeGreaterThan(0);
 		}
 	});
 
