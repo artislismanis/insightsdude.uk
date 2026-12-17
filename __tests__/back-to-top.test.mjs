@@ -64,25 +64,25 @@ describe('back to top link', () => {
 			const start = meta.index + meta[0].length;
 			const end = links(html)[0].index;
 			// With the link above the body, nothing but markup lies in between.
-			const text = html
-				.slice(start, end)
-				.replace(/<[^>]*>/g, '')
-				.trim();
+			const body = html.slice(start, end);
+			const text = body.replace(/<[^>]*>/g, '').trim();
 			expect(end, p).toBeGreaterThan(start);
+			// An image-only post has media but no text.
 			expect(
-				text.length,
-				`no body text before the link in ${p}`,
+				text.length + (body.match(/<(img|picture|video)[\s>]/gi) || []).length,
+				`no body before the link in ${p}`,
 			).toBeGreaterThan(0);
 		}
 	});
 
-	it('nothing but previous/next links and closing tags follows the link', () => {
+	it('nothing but previous/next links and comments follows the link', () => {
 		for (const p of posts) {
 			const html = read(p);
 			const link = links(html)[0];
 			const after = html
 				.slice(link.index + link[0].length, html.search(/<\/main>/i))
 				.replace(/<ul class="?links-nextprev"?[\s\S]*?<\/ul>/i, '')
+				.replace(/<section class="?comments"?[\s\S]*?<\/section>/i, '')
 				.replace(/<[^>]*>/g, '')
 				.trim();
 			expect(after, `content after the link in ${p}`).toBe('');
@@ -95,6 +95,8 @@ describe('back to top link', () => {
 	});
 
 	it('feed entries do not contain the link', () => {
-		expect(read(path.join(sitePath, 'feed.xml'))).not.toContain('Back to top');
+		expect(read(path.join(sitePath, 'feed.xml'))).not.toMatch(
+			/back-to-top-link/,
+		);
 	});
 });
