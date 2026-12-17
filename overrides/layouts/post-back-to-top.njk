@@ -1,0 +1,10 @@
+---
+layout: post.njk
+---
+
+{# Wraps the theme's post layout: its output becomes the theme's `content`, so
+   the link lands after the post body without copying post.njk. Bare `#` always
+   targets the top; `#top` would jump to a post heading with that id. #}
+{{ content | safe }}
+
+<p class="back-to-top-link"><a href="#">Back to top</a></p>

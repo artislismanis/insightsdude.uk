@@ -2,7 +2,7 @@
 
 Theme-shaped customisations. Files placed here win over the theme's defaults via the framework's cascade.
 
-Only `scripts/main.js` is present — it is required, see below. Create the other directories as you need them; nothing has to be scaffolded in advance. The table is the reference for where each kind of override goes.
+`scripts/main.js` is required, see below; `layouts/post-back-to-top.njk` wraps the theme's post layout to add a 'Back to top' link. Create the other directories as you need them; nothing has to be scaffolded in advance. The table is the reference for where each kind of override goes.
 
 | Directory   | Purpose                                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------ |
