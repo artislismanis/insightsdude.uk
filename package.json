@@ -97,5 +97,11 @@
 		"@puppeteer/browsers": "^3.2.1",
 		"lighthouse": "^13.4.1",
 		"micromatch": "^4.0.8"
+	},
+	"allowScripts": {
+		"puppeteer@26.1.0": true,
+		"esbuild": false,
+		"vue-demi": false,
+		"@parcel/watcher": false
 	}
 }
