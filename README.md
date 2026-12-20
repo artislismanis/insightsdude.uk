@@ -4,7 +4,7 @@ The source for [insightsdude.uk](https://insightsdude.uk) — a personal blog bu
 
 This repo owns **content and delivery**: pages and posts under `content/`, theme overrides under `overrides/`, and the AWS deployment. The theme owns the visual design; the plugin is treated as a black box. The working model is to iterate on look-and-feel here via the override cascade, then promote anything reusable up into the aurora theme. For framework internals (cascade resolution, override discovery, security model), see the plugin's own `README.md` / `CLAUDE.md`.
 
-The two dependencies resolve differently: `@eleventy-plugin-themer/core` and `/build-vite` come from **npm** on semver ranges, while `eleventy-theme-aurora` is a **GitHub release tarball** pinned to a tag — it is not published to npm. See `CLAUDE.md` for the local-iteration (`npm link`) workflow.
+`@eleventy-plugin-themer/core`, `/build-vite` and `eleventy-theme-aurora` all come from **npm** on semver ranges. See `CLAUDE.md` for the local-iteration (`npm link`) workflow.
 
 ## Getting Started
 
