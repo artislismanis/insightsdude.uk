@@ -127,7 +127,7 @@ PurgeCSS safelist patterns merge from three layers — see `README.md` for the m
 
 ## Dependencies & security
 
-- **Node 24 LTS.** `.nvmrc` (`24`), `engines` (`>=24`), the devcontainer image (`javascript-node:24`) and CI (via `.nvmrc`) all track the same major, so the container and CI resolve to the same version.
+- **Node 26 LTS.** `.nvmrc` (`26`), `engines` (`>=26`), the devcontainer image (`javascript-node:26`) and CI (via `.nvmrc`) all track the same major, so the container and CI resolve to the same version.
 - **`dependencies` vs `devDependencies`.** `dependencies` is everything needed to produce `_site/` or ship it: Eleventy and its plugins, themer, aurora, the Vite/PostCSS/Sass chain, `del-cli`, and the deploy path (`@aws-sdk/*`, `s3-sync-client`, `dotenv`, `git-branch`). `devDependencies` is everything only a person working on the repo needs: linters, formatters, Vitest, `husky`, `lint-staged`, `serve`, `unlighthouse`. `npm ci --omit=dev` installs ~259MB against ~805MB for the full tree and still builds the site — keep it that way when adding a package.
 - **`prepare` is `husky || true`** so `npm ci --omit=dev` doesn't fail. npm runs `prepare` on every install, and `husky` isn't there in a production install.
 - **Auditing.** The CI gate deliberately audits the **whole** tree at `--audit-level=high`: dev tooling runs on developer machines and in CI with repo access, so it is in scope. Use `npm audit --omit=dev` as a triage question — "does this advisory reach the built site?" — not as the gate.

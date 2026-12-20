@@ -1,6 +1,6 @@
 {
 	"name": "insightsdude.uk",
-	"image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:26",
 	"features": {
 		"ghcr.io/devcontainers/features/github-cli:1": {},
 		"ghcr.io/devcontainers/features/aws-cli:1": {}
