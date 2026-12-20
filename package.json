@@ -55,7 +55,7 @@
 		"cssnano": "^9.6.0",
 		"del-cli": "^8.0.1",
 		"dotenv": "^18.0.4",
-		"eleventy-theme-aurora": "^0.3.20",
+		"eleventy-theme-aurora": "^0.3.23",
 		"git-branch": "^2.0.1",
 		"postcss": "^8.5.28",
 		"postcss-preset-env": "^11.6.1",
