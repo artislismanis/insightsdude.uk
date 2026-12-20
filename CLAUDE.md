@@ -131,13 +131,8 @@ PurgeCSS safelist patterns merge from three layers — see `README.md` for the m
 - **`dependencies` vs `devDependencies`.** `dependencies` is everything needed to produce `_site/` or ship it: Eleventy and its plugins, themer, aurora, the Vite/PostCSS/Sass chain, `del-cli`, and the deploy path (`@aws-sdk/*`, `s3-sync-client`, `dotenv`, `git-branch`). `devDependencies` is everything only a person working on the repo needs: linters, formatters, Vitest, `husky`, `lint-staged`, `serve`, `unlighthouse`. `npm ci --omit=dev` installs ~259MB against ~805MB for the full tree and still builds the site — keep it that way when adding a package.
 - **`prepare` is `husky || true`** so `npm ci --omit=dev` doesn't fail. npm runs `prepare` on every install, and `husky` isn't there in a production install.
 - **Auditing.** The CI gate deliberately audits the **whole** tree at `--audit-level=high`: dev tooling runs on developer machines and in CI with repo access, so it is in scope. Use `npm audit --omit=dev` as a triage question — "does this advisory reach the built site?" — not as the gate.
-- **`overrides` in `package.json`** force patched versions of vulnerable _transitive_ deps without downgrading the top-level tools (`npm audit fix --force` would roll `unlighthouse` and `markdownlint-cli2` back several minor versions — worse than the bug). Current overrides:
-  - `esbuild ^0.28.1` — GHSA-g7r4-m6w7-qqqr (dev-server file read), via `vite`.
-  - `markdownlint-cli2 › js-yaml ^4.3.1` and `markdown-it ^14.2.0` — GHSA-h67p-54hq-rp68 / GHSA-38c4-r59v-3vqw (DoS); scoped so only markdownlint's tree moves.
-  - `@puppeteer/browsers ^3.2.1` — GHSA-jmr9-qjv8-65gv (`extract-zip`), which has no upstream patch. Pinning 3.2.1 drops `extract-zip` for `modern-tar` and dedupes onto the copy already under `unlighthouse`, removing it from the tree. Only affects the local `npm run lighthouse` script.
-  - `micromatch ^4.0.8` — GHSA-grv7-fg5c-xmjg (`braces` resource exhaustion), reached via `git-branch → findup-sync → micromatch@3`. 4.x is already present via `markdownlint-cli2` and `stylelint`, so this dedupes cleanly and carries the fixed `braces@3`.
-- **Accepted (not overridable):** `js-yaml@3.15.1` via `gray-matter` (Eleventy's front-matter parser) and `@lhci/utils`. `gray-matter` calls the removed `safeLoad()` API, so forcing 4.x breaks the build. These are build-time tools parsing **trusted, first-party input** (your front-matter, your lighthouse config); the DoS needs hostile YAML, which can't reach the build. Leave for upstream Eleventy to resolve. CI's audit gate runs at `--audit-level=high`.
-- `npm audit` currently reports **0 vulnerabilities**.
+- **`overrides` in `package.json`** patch security holes in packages that other packages pull in. Before you drop one, install without it and run `npm audit`. Never run `npm audit fix --force`: it moves `unlighthouse` and `markdownlint-cli2` back by several versions.
+- **Leave `js-yaml` 3 under `gray-matter`.** `gray-matter` calls `safeLoad()`, which `js-yaml` 4 removed. Forcing 4 breaks the build.
 
 ## When in doubt
 
