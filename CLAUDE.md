@@ -40,10 +40,7 @@ npm run deploy:force  # deploy from any branch
 
 ### Where the plugin and theme come from
 
-These two resolve differently, and the difference is deliberate:
-
-- **`@eleventy-plugin-themer/core` and `/build-vite` — npm.** Ordinary registry packages on semver ranges.
-- **`eleventy-theme-aurora` — GitHub release tarball**, pinned to a tag (`package.json` → `.../archive/refs/tags/vX.Y.Z.tar.gz`). It is **not published to npm**; don't "fix" it to a registry range. Clean installs (CI included) fetch it over plain HTTPS, and the committed `package-lock.json` integrity-pins the exact tarball.
+Both come from npm on semver ranges: `@eleventy-plugin-themer/core` and `/build-vite`, and `eleventy-theme-aurora`. The committed `package-lock.json` pins the exact versions that clean installs (CI included) fetch.
 
 To **iterate on aurora locally** (the override→promote workflow), symlink the sibling checkout over the installed copy:
 
@@ -52,7 +49,9 @@ cd ../theme-aurora && npm link            # once, registers the global link
 cd ../insightsdude.uk && npm link eleventy-theme-aurora
 ```
 
-Re-run `npm link eleventy-theme-aurora` after any `npm install` (install restores the tarball copy). To ship aurora changes: tag a new aurora release and bump the tag in `package.json`.
+Re-run `npm link eleventy-theme-aurora` after any `npm install` (install restores the npm copy).
+
+To ship aurora changes: publish a new version of the theme, then bump the range in `package.json`. Run `npm install eleventy-theme-aurora@^X.Y.Z` so `package-lock.json` changes with it, as `npm ci` fails on a mismatch.
 
 ### Theme configuration
 
