@@ -136,7 +136,7 @@ PurgeCSS safelist patterns merge from three layers — see `README.md` for the m
   - `esbuild ^0.28.1` — GHSA-g7r4-m6w7-qqqr (dev-server file read), via `vite`.
   - `markdownlint-cli2 › js-yaml ^4.3.1` and `markdown-it ^14.2.0` — GHSA-h67p-54hq-rp68 / GHSA-38c4-r59v-3vqw (DoS); scoped so only markdownlint's tree moves.
   - `@puppeteer/browsers ^3.2.1` — GHSA-jmr9-qjv8-65gv (`extract-zip`), which has no upstream patch. Pinning 3.2.1 drops `extract-zip` for `modern-tar` and dedupes onto the copy already under `unlighthouse`, removing it from the tree. Only affects the local `npm run lighthouse` script.
-  - `micromatch ^4.0.8` — GHSA-grv7-fg5c-xmjg (`braces` resource exhaustion), reached via `git-branch → findup-sync → micromatch@3`. 4.x is already present via `markdownlint-cli2` and `stylelint`, so this dedupes cleanly and carries the fixed `braces@3`.
+  - `micromatch ^4.0.8` — GHSA-grv7-fg5c-xmjg (`braces` resource exhaustion), reached via `git-branch → findup-sync → micromatch@3`. 4.x is already present via `markdownlint-cli2`, so this dedupes cleanly and carries the fixed `braces@3`.
 - **Accepted (not overridable):** `js-yaml@3.15.1` via `gray-matter` (Eleventy's front-matter parser) and `@lhci/utils`. `gray-matter` calls the removed `safeLoad()` API, so forcing 4.x breaks the build. These are build-time tools parsing **trusted, first-party input** (your front-matter, your lighthouse config); the DoS needs hostile YAML, which can't reach the build. Leave for upstream Eleventy to resolve. CI's audit gate runs at `--audit-level=high`.
 - `npm audit` currently reports **0 vulnerabilities**.
 
