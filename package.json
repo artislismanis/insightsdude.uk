@@ -53,7 +53,7 @@
 		"@eleventy-plugin-themer/build-vite": "^0.5.0",
 		"@eleventy-plugin-themer/core": "^0.5.1",
 		"cssnano": "^9.6.0",
-		"del-cli": "^7.0.0",
+		"del-cli": "^8.0.1",
 		"dotenv": "^18.0.4",
 		"eleventy-theme-aurora": "^0.3.20",
 		"git-branch": "^2.0.1",
