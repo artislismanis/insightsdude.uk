@@ -1,6 +1,6 @@
 # insightsdude.uk
 
-For framework architecture (cascade, override resolution, security model, etc.), read the [rules of the plugin repo](https://github.com/artislismanis/eleventy-plugin-themer/blob/main/AGENTS.md) — this file covers integration only.
+For framework architecture (cascade, override resolution, security model, etc.), read [Cascade Resolution](https://github.com/artislismanis/eleventy-plugin-themer/blob/main/packages/core/README.md#cascade-resolution) and the other READMEs of the plugin — this file covers integration only.
 
 ## Project shape
 
@@ -17,7 +17,7 @@ Pieces:
 - `eleventy.config.mjs` — the integration: calls `themer.eleventyPlugin()` from `createThemerProject` (core) and registers `eleventyPluginThemerVite` (build adapter)
 - `scripts/deploy.mjs` — AWS S3 + Amplify deployment
 
-For how the override cascade works under the hood, see [its `AGENTS.md`](https://github.com/artislismanis/eleventy-plugin-themer/blob/main/AGENTS.md).
+For how the override cascade works under the hood, see [Cascade Resolution](https://github.com/artislismanis/eleventy-plugin-themer/blob/main/packages/core/README.md#cascade-resolution).
 
 ## Common commands
 
@@ -116,7 +116,7 @@ PurgeCSS safelist patterns merge from three layers — see `README.md` for the m
 
 ## Dependencies & security
 
-- **Node 26 LTS.** `.nvmrc` (`26`), `engines` (`>=26`), the devcontainer image (`javascript-node:26`) and CI (via `.nvmrc`) all track the same major, so the container and CI resolve to the same version.
+- **Node 26 LTS.** Change `.nvmrc`, `engines` and the devcontainer image together. CI reads `.nvmrc`.
 - **`dependencies` vs `devDependencies`.** `dependencies` is everything needed to produce `_site/` or ship it: Eleventy and its plugins, themer, aurora, the Vite/PostCSS/Sass chain, `del-cli`, and the deploy path (`@aws-sdk/*`, `s3-sync-client`, `dotenv`, `git-branch`). `devDependencies` is everything only a person working on the repo needs: linters, formatters, Vitest, `husky`, `lint-staged`, `serve`, `unlighthouse`. `npm ci --omit=dev` must still build the site, so check it when you add a package.
 - **`prepare` is `husky || true`** so `npm ci --omit=dev` doesn't fail. npm runs `prepare` on every install, and `husky` isn't there in a production install.
 - **Auditing.** The CI gate deliberately audits the **whole** tree at `--audit-level=high`: dev tooling runs on developer machines and in CI with repo access, so it is in scope. Use `npm audit --omit=dev` as a triage question — "does this advisory reach the built site?" — not as the gate.
