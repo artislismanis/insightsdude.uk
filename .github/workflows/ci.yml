@@ -6,7 +6,7 @@ on:
     branches: [main]
   pull_request:
 
-# Project Node version is pinned via .nvmrc (Node 24 LTS).
+# Project Node version is pinned via .nvmrc (Node 26 LTS).
 
 permissions:
   contents: read

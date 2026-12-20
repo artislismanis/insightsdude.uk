@@ -39,7 +39,7 @@
 	},
 	"homepage": "https://github.com/artislismanis/insightsdude.uk#readme",
 	"engines": {
-		"node": ">=24"
+		"node": ">=26"
 	},
 	"dependencies": {
 		"@11ty/eleventy": "^3.1.2",
