@@ -2,9 +2,9 @@
 
 The source for [insightsdude.uk](https://insightsdude.uk) — a personal blog built with [Eleventy](https://www.11ty.dev/), the `@eleventy-plugin-themer` framework, and the `eleventy-theme-aurora` theme.
 
-This repo owns **content and delivery**: pages and posts under `content/`, theme overrides under `overrides/`, and the AWS deployment. The theme owns the visual design; the plugin is treated as a black box. The working model is to iterate on look-and-feel here via the override cascade, then promote anything reusable up into the aurora theme. For framework internals (cascade resolution, override discovery, security model), see the plugin's own `README.md` / `CLAUDE.md`.
+This repo owns **content and delivery**: pages and posts under `content/`, theme overrides under `overrides/`, and the AWS deployment. The theme owns the visual design; the plugin is treated as a black box. The working model is to iterate on look-and-feel here via the override cascade, then promote anything reusable up into the aurora theme. For framework internals (cascade resolution, override discovery, security model), see the plugin's own `README.md` / [`AGENTS.md`](https://github.com/artislismanis/eleventy-plugin-themer/blob/main/AGENTS.md).
 
-`@eleventy-plugin-themer/core`, `/build-vite` and `eleventy-theme-aurora` all come from **npm** on semver ranges. See `CLAUDE.md` for the local-iteration (`npm link`) workflow.
+`@eleventy-plugin-themer/core`, `/build-vite` and `eleventy-theme-aurora` all come from **npm** on semver ranges. See `AGENTS.md` for the local-iteration (`npm link`) workflow.
 
 ## Getting Started
 
@@ -147,7 +147,7 @@ await eleventyConfig.addPlugin(eleventyPluginThemerVite, {
         standard: [/^widget-/], // Preserve classes starting with "widget-"
       },
     },
-    criticalCSS: true,
+    criticalCSS: { allowRules: [/data-theme/] }, // Or dark pages flash light
     minifyHTML: true,
     validateLinks: true,
     preserveNonHtml: {
