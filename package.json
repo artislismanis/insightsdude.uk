@@ -50,7 +50,7 @@
 		"@11ty/eleventy-plugin-vite": "^8.0.0",
 		"@aws-sdk/client-amplify": "^3.1189.0",
 		"@aws-sdk/client-s3": "^3.1189.0",
-		"@eleventy-plugin-themer/build-vite": "^0.5.3",
+		"@eleventy-plugin-themer/build-vite": "^0.6.0",
 		"@eleventy-plugin-themer/core": "^0.5.1",
 		"cssnano": "^9.6.0",
 		"del-cli": "^8.0.1",
