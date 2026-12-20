@@ -126,4 +126,20 @@ describe('vite optimisations ran', () => {
 			.filter((f) => /\.[A-Za-z0-9_-]{6,}\.css$/.test(f));
 		expect(hashed.length).toBeGreaterThan(0);
 	});
+
+	it('every page inlines both dark palette rules in a <style> block', () => {
+		// The minifier may drop the quotes round the attribute value.
+		const rules = [
+			/:root\[data-theme=["']?dark["']?\]\s*\{/,
+			/:root:not\(\[data-theme=["']?light["']?\]\)\s*\{/,
+		];
+		const failures = pages.filter((p) => {
+			const html = fs.readFileSync(p, 'utf8');
+			const inline = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
+				.map((m) => m[1])
+				.join('\n');
+			return !rules.every((r) => r.test(inline));
+		});
+		expect(failures).toEqual([]);
+	});
 });
