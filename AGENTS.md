@@ -86,10 +86,7 @@ Place the file at the matching path under `overrides/`. The plugin's cascade pic
 
 ### Build optimizations
 
-Configured in `eleventy.config.mjs` under `optimizations`:
-
-- Keep `allowRules: [/data-theme/]` on `criticalCSS`. Without it, dark pages flash light on first paint.
-- Keep `preserveNonHtml` before `validateLinks`, so the restored files (`feed.xml`, `sitemap.xml`, `robots.txt`) exist when links are checked.
+Configured in `eleventy.config.mjs` under `optimizations`. Keep `preserveNonHtml` before `validateLinks`, so the restored files (`feed.xml`, `sitemap.xml`, `robots.txt`) exist when links are checked.
 
 PurgeCSS safelist patterns merge from three layers — see `README.md` for the merge rules.
 

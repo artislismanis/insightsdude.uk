@@ -147,12 +147,12 @@ await eleventyConfig.addPlugin(eleventyPluginThemerVite, {
         standard: [/^widget-/], // Preserve classes starting with "widget-"
       },
     },
-    criticalCSS: { allowRules: [/data-theme/] }, // Or dark pages flash light
+    criticalCSS: true,
     minifyHTML: true,
-    validateLinks: true,
     preserveNonHtml: {
       extensions: ['xml', 'txt', 'xsl'],
     },
+    validateLinks: true,
   },
 });
 ```
