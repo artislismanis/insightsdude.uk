@@ -21,10 +21,11 @@ Never deploy. `npm run deploy`, `npm run deploy:dry` and `npm run deploy:force` 
    ```
 
 3. Find the page that changed. A post at `content/posts/…/x.md` is served at `/posts/<slug>/`. The slug is the `slug` in its front matter, else the title in lower case with dashes. Other files in `content/` map to the same path in `_site/`. Check with `ls _site`.
-4. Fetch it and check the new text is there. Expect `200`:
+4. Fetch it and check the status and the new text. Expect `200` and `found`:
 
    ```bash
-   curl -s -w '\n%{http_code}\n' localhost:4173/posts/<slug>/ | grep -F '<new text>'
+   curl -s -o /dev/null -w '%{http_code}\n' localhost:4173/posts/<slug>/
+   curl -s localhost:4173/posts/<slug>/ | grep -qF '<new text>' && echo found
    ```
 
    For a change in `overrides/` or `theme.config.mjs`, fetch `/` and one post, and check the markup or style the change should alter.
