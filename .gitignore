@@ -9,8 +9,9 @@ _site/
 
 # Ignore unlighthouse reports
 .unlighthouse
-# AI tools (local)
-.claude/
+# AI tools (local), except shared skills
+.claude/*
+!.claude/skills/
 
 # Vite build temp
 .11ty-vite/
