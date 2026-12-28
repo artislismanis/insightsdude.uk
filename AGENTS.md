@@ -36,6 +36,8 @@ npm run deploy:dry    # show what would change (main only, needs a built _site/)
 npm run deploy:force  # deploy from any branch
 ```
 
+`deploy:force` on any git branch goes to the `AMPLIFY_BRANCH_NAME` target (default `main`). It replaces what is there and deletes files missing from `_site/`.
+
 ## Integration patterns
 
 ### Where the plugin and theme come from
