@@ -176,4 +176,6 @@ npm run deploy:force # bypass the main-branch gate
 
 A forced deploy goes to the `AMPLIFY_BRANCH_NAME` target (default `main`), whatever the git branch. It replaces what is there and deletes files missing from `_site/`.
 
+Every deploy also deletes files outside the target that start with its name. With the target `main`, that takes in `main-old/` and `main.zip`.
+
 Configure the required credentials and identifiers in `.env` (see `.env.example`): `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET`, `AMPLIFY_APP_ID`, `AMPLIFY_BRANCH_NAME`. The one-time bucket, Amplify app and IAM user can be created with `bash scripts/setup-aws.sh`, which needs the AWS CLI configured with admin credentials plus `jq`.
