@@ -38,6 +38,10 @@ npm run deploy:force  # deploy from any branch
 
 Run `npm run build` before any deploy command. Deploy uploads `_site/` as it stands, and after `npm run dev` it can hold drafts.
 
+`deploy:force` on any git branch goes to the `AMPLIFY_BRANCH_NAME` target (default `main`). It replaces what is there and deletes files missing from `_site/`.
+
+Every deploy also deletes files outside the target that start with its name. With the target `main`, that takes in `main-old/` and `main.zip`.
+
 ## Integration patterns
 
 ### Where the plugin and theme come from

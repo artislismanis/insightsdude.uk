@@ -99,7 +99,7 @@ The default export is empty (`defineThemeConfig({})`) — footer format, toggles
 
 **`public/`**
 
-- [ ] Favicon / social-share image. Note: aurora ships its own `favicon.svg` default, so the repo's `public/favicon.ico` is currently **orphaned** (copied to `_site/` but not referenced). Either delete it, or add your own favicon and point `site.mjs` `branding.favicon` at it.
+- [x] Favicon. The site uses its own `public/favicon.svg`, set in `site.mjs` as `branding.favicon`.
 
 **`.env`** (from `.env.example`)
 
@@ -165,7 +165,7 @@ The safelist supports three types of patterns (matching [PurgeCSS safelist optio
 
 ## Deployment
 
-The site is hosted on **AWS S3 + Amplify**. `scripts/deploy.mjs` syncs the built `_site/` to an S3 bucket (under a branch-named prefix) and triggers an Amplify Hosting deployment. By default it only deploys from the `main` branch.
+The site is hosted on **AWS S3 + Amplify**. `scripts/deploy.mjs` syncs the built `_site/` to an S3 bucket (under the `AMPLIFY_BRANCH_NAME` prefix) and triggers an Amplify Hosting deployment. By default it only deploys from the `main` branch.
 
 ```bash
 npm run build        # produce _site/
@@ -175,5 +175,9 @@ npm run deploy:force # bypass the main-branch gate
 ```
 
 Run `npm run build` before any deploy command. Deploy uploads `_site/` as it stands, and after `npm run dev` it can hold drafts.
+
+A forced deploy goes to the `AMPLIFY_BRANCH_NAME` target (default `main`), whatever the git branch. It replaces what is there and deletes files missing from `_site/`.
+
+Every deploy also deletes files outside the target that start with its name. With the target `main`, that takes in `main-old/` and `main.zip`.
 
 Configure the required credentials and identifiers in `.env` (see `.env.example`): `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET`, `AMPLIFY_APP_ID`, `AMPLIFY_BRANCH_NAME`. The one-time bucket, Amplify app and IAM user can be created with `bash scripts/setup-aws.sh`, which needs the AWS CLI configured with admin credentials plus `jq`.
