@@ -24,7 +24,7 @@ npm run build   # Production build
 | `npm run lint`       | Run all linters (Prettier, ESLint, Stylelint, markdownlint)  |
 | `npm test`           | Run the Vitest suite (builds the site first)                 |
 | `npm run lighthouse` | Run Lighthouse audit on the built site                       |
-| `npm run deploy`     | Deploy to AWS (S3 + Amplify) — see [Deployment](#deployment) |
+| `npm run deploy`     | Deploy `_site/` with no build: see [Deployment](#deployment) |
 
 ## Project Structure
 
@@ -173,6 +173,8 @@ npm run deploy       # sync to S3 + trigger Amplify (main only)
 npm run deploy:dry   # show what would change, no writes
 npm run deploy:force # bypass the main-branch gate
 ```
+
+Run `npm run build` before any deploy command. Deploy uploads `_site/` as it stands, and after `npm run dev` it can hold drafts.
 
 A forced deploy goes to the `AMPLIFY_BRANCH_NAME` target (default `main`), whatever the git branch. It replaces what is there and deletes files missing from `_site/`.
 
