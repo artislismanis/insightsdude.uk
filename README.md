@@ -16,15 +16,15 @@ npm run build   # Production build
 
 ## Scripts
 
-| Command              | Description                                                 |
-| -------------------- | ----------------------------------------------------------- |
-| `npm run dev`        | Start development server with hot reload                    |
-| `npm run build`      | Clean and build for production                              |
-| `npm run serve`      | Serve the built `_site` directory                           |
-| `npm run lint`       | Run all linters (Prettier, ESLint, Stylelint, markdownlint) |
-| `npm test`           | Run the Vitest suite (builds the site first)                |
-| `npm run lighthouse` | Run Lighthouse audit on the built site                      |
-| `npm run deploy`     | Build first, then deploy: see [Deployment](#deployment)     |
+| Command              | Description                                                  |
+| -------------------- | ------------------------------------------------------------ |
+| `npm run dev`        | Start development server with hot reload                     |
+| `npm run build`      | Clean and build for production                               |
+| `npm run serve`      | Serve the built `_site` directory                            |
+| `npm run lint`       | Run all linters (Prettier, ESLint, Stylelint, markdownlint)  |
+| `npm test`           | Run the Vitest suite (builds the site first)                 |
+| `npm run lighthouse` | Run Lighthouse audit on the built site                       |
+| `npm run deploy`     | Deploy `_site/` with no build: see [Deployment](#deployment) |
 
 ## Project Structure
 
