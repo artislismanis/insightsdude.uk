@@ -14,7 +14,12 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
+
+const closeBrowsers = vi.hoisted(() => vi.fn());
+vi.mock('unlighthouse', () => ({
+	useUnlighthouse: () => ({ worker: { cluster: { close: closeBrowsers } } }),
+}));
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { scripts } = JSON.parse(
@@ -114,6 +119,19 @@ afterEach(async () => {
 // Seeded, so a failing case can be run again.
 let seed = 132;
 const pick = (n) => (seed = (seed * 48271) % 2147483647) % n;
+
+describe('unlighthouse.config.mjs', () => {
+	it('closes the browsers before the audit can exit', async () => {
+		let closed = false;
+		closeBrowsers.mockImplementation(async () => {
+			await new Promise(setImmediate);
+			closed = true;
+		});
+		const { default: config } = await import('../unlighthouse.config.mjs');
+		await config.hooks?.['worker-finished']();
+		expect(closed).toBe(true);
+	});
+});
 
 describe('npm run lighthouse', { timeout: 60_000 }, () => {
 	it.each([0, 1])(
