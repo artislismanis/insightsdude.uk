@@ -99,7 +99,7 @@ The default export is empty (`defineThemeConfig({})`) — footer format, toggles
 
 **`public/`**
 
-- [ ] Favicon / social-share image. Note: aurora ships its own `favicon.svg` default, so the repo's `public/favicon.ico` is currently **orphaned** (copied to `_site/` but not referenced). Either delete it, or add your own favicon and point `site.mjs` `branding.favicon` at it.
+- [x] Favicon. The site uses its own `public/favicon.svg`, set in `site.mjs` as `branding.favicon`.
 
 **`.env`** (from `.env.example`)
 
