@@ -42,10 +42,10 @@
 		"node": ">=26"
 	},
 	"dependencies": {
-		"@11ty/eleventy": "^3.1.2",
+		"@11ty/eleventy": "^3.2.0",
 		"@11ty/eleventy-img": "^7.1.1",
 		"@11ty/eleventy-navigation": "^1.0.4",
-		"@11ty/eleventy-plugin-rss": "^3.1.0",
+		"@11ty/eleventy-plugin-rss": "^4.0.1",
 		"@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
 		"@11ty/eleventy-plugin-vite": "^8.0.0",
 		"@aws-sdk/client-amplify": "^3.1189.0",
