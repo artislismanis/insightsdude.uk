@@ -17,7 +17,7 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"clean": "del-cli '_site' '.11ty-vite'",
-		"lighthouse": "serve _site -p 9999 & sleep 2 && unlighthouse --site http://localhost:9999 && kill %1",
+		"lighthouse": "node scripts/lighthouse.mjs",
 		"deploy": "node scripts/deploy.mjs",
 		"deploy:dry": "node scripts/deploy.mjs --dry-run",
 		"deploy:force": "node scripts/deploy.mjs --force",
