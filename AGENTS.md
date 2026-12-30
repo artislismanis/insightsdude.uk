@@ -36,6 +36,8 @@ npm run deploy:dry    # show what would change (main only, needs a built _site/)
 npm run deploy:force  # deploy from any branch
 ```
 
+Run `npm run build` before any deploy command. Deploy uploads `_site/` as it stands, and after `npm run dev` it can hold drafts.
+
 ## Integration patterns
 
 ### Where the plugin and theme come from
@@ -77,6 +79,7 @@ The default export is empty (`defineThemeConfig({})`), so the palette, footer fo
    ```
 
 3. Feature names in the `features` list are validated against features actually available in the cascade (theme + overrides). Schema lives in `content/_data/eleventyDataSchema.js` and pulls from the plugin.
+4. Add `draft: true` to the front-matter to leave a post out of a build. `npm run dev` still shows it, with `(draft)` after the title.
 
 ### Overriding a layout, style, script, or feature
 

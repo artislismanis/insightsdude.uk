@@ -16,15 +16,15 @@ npm run build   # Production build
 
 ## Scripts
 
-| Command              | Description                                                  |
-| -------------------- | ------------------------------------------------------------ |
-| `npm run dev`        | Start development server with hot reload                     |
-| `npm run build`      | Clean and build for production                               |
-| `npm run serve`      | Serve the built `_site` directory                            |
-| `npm run lint`       | Run all linters (Prettier, ESLint, Stylelint, markdownlint)  |
-| `npm test`           | Run the Vitest suite (builds the site first)                 |
-| `npm run lighthouse` | Run Lighthouse audit on the built site                       |
-| `npm run deploy`     | Deploy to AWS (S3 + Amplify) — see [Deployment](#deployment) |
+| Command              | Description                                                 |
+| -------------------- | ----------------------------------------------------------- |
+| `npm run dev`        | Start development server with hot reload                    |
+| `npm run build`      | Clean and build for production                              |
+| `npm run serve`      | Serve the built `_site` directory                           |
+| `npm run lint`       | Run all linters (Prettier, ESLint, Stylelint, markdownlint) |
+| `npm test`           | Run the Vitest suite (builds the site first)                |
+| `npm run lighthouse` | Run Lighthouse audit on the built site                      |
+| `npm run deploy`     | Build first, then deploy: see [Deployment](#deployment)     |
 
 ## Project Structure
 
@@ -173,5 +173,7 @@ npm run deploy       # sync to S3 + trigger Amplify (main only)
 npm run deploy:dry   # show what would change, no writes
 npm run deploy:force # bypass the main-branch gate
 ```
+
+Run `npm run build` before any deploy command. Deploy uploads `_site/` as it stands, and after `npm run dev` it can hold drafts.
 
 Configure the required credentials and identifiers in `.env` (see `.env.example`): `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET`, `AMPLIFY_APP_ID`, `AMPLIFY_BRANCH_NAME`. The one-time bucket, Amplify app and IAM user can be created with `bash scripts/setup-aws.sh`, which needs the AWS CLI configured with admin credentials plus `jq`.
