@@ -3,7 +3,7 @@
 /**
  * S3 + Amplify Static Site Deployment
  *
- * Syncs local build to S3 (in a branch-named folder) and triggers Amplify Hosting deployment.
+ * Syncs local build to S3 and triggers Amplify Hosting deployment.
  * Only deploys from the main git branch by default (stage-gate).
  *
  * Usage:
