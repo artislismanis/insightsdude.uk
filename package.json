@@ -52,7 +52,7 @@
 		"@aws-sdk/client-s3": "^3.1189.0",
 		"@eleventy-plugin-themer/build-vite": "^0.7.0",
 		"@eleventy-plugin-themer/core": "^0.7.0",
-		"cssnano": "^9.6.0",
+		"cssnano": "^10.2.0",
 		"del-cli": "^8.0.1",
 		"dotenv": "^18.0.4",
 		"eleventy-theme-aurora": "^0.3.23",
